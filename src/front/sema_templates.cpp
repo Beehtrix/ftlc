@@ -5116,7 +5116,7 @@ Type* Parser::instantiate_class_new(TemplateDef* td, Vec<TArg>& args, String& ke
     if (!grows && owner == defining_.size() && !td->runtime)
         for (const TArg& a : args)
             if (a.ty && a.ty->is_class() && a.ty->sd && !a.ty->sd->complete && !a.ty->sd->lazy) grows = true;
-    bool on_demand = !grows && ((decl_types_lazy_ && !td->runtime) || lib_instance_waits(td, args));
+    bool on_demand = !grows && (decl_types_lazy_ || lib_instance_waits(td, args));
     if (on_demand && owner == defining_.size()) grows = true;
     Type* st = nullptr;
     if (owner == defining_.size() && !grows && !td->partials.empty() && (st = instantiate_partial(td, args, key)))

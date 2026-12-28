@@ -1095,6 +1095,7 @@ Type* Parser::function_wrapper(Type* fty, bool move_only) {
         Type* sig = fty;
         if (fty->fn_const || fty->mref || fty->nx) sig = func(fty->base, fty->params, fty->variadic);
         Type* bt = instantiate_class(base, {{sig, 0}});
+        complete_lazy(bt);
         t->sd->bases.push_back({bt, 0});
         const Type* lay =
             bt->sd && bt->sd->complete ? bt : instantiate_class(base, {{Types::func(void_type, {}, false), 0}});
